@@ -1,4 +1,4 @@
-# 🔄 Conversor de Medidas — Django
+# Conversor de Medidas — Django
 
 Projeto desenvolvido com **Django** para conversão de unidades de medida de comprimento, com interface web simples, estilizada e conversão em tempo real.
 
@@ -7,27 +7,26 @@ Projeto desenvolvido com **Django** para conversão de unidades de medida de com
 ## Funcionalidades
 
 - Conversão entre:
-  - Metro (m)
-  - Centímetro (cm)
-  - Milímetro (mm)
-  - Quilômetro (km)
-  - Polegada (in)
-- Conversão automática em tempo real (JavaScript)
-- Exibição da fórmula utilizada
-- Interface responsiva
-- Estrutura organizada seguindo boas práticas do Django
+  - Metro (m);
+  - Centímetro (cm);
+  - Milímetro (mm);
+  - Quilômetro (km);
+  - Polegada (in).
+    
+- Conversão automática em tempo real (JavaScript);
+- Exibição da fórmula utilizada;
+- Interface responsiva.
 
 ---
 
 ## Tecnologias utilizadas
 
-- Python
-- Django
-- HTML5
-- CSS3
-- JavaScript
-- SQLite
-
+- Python;
+- Django;
+- HTML5;
+- CSS3;
+- JavaScript.
+  
 ---
 
 ## Demonstração
