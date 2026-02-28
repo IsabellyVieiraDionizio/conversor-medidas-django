@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Medidas</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'conversormedidas/style.css' %}?v=3">
+    <link rel="icon" type="image/svg+xml" href="{% static 'conversormedidas/rulers.svg' %}">
+</head>
+<body>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="container">
+
+            <div class="titulo">
+                <h1>CONVERSOR DE MEDIDAS</h1>
+            </div>
+
+            <div class="conversor primario">
+                <div class="unidade-medida">
+
+                    <div class="box-top">
+                        <div>
+                            <input 
+                                name="valororigem" 
+                                type="number"
+                                step ="any"
+                                id="valor-origem" 
+                                class="inputvalores"
+                                placeholder="Digite o valor"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="box-bottom">
+                        <select id="unidade-medida" name="unidademedida" class="form-select">
+                            <option valur="">Selecione a Unidade de Medida</option>
+                            <option value="m">Metro (m)</option>
+                            <option value="cm">Centímetro (cm)</option>
+                            <option value="mm">Milímetro (mm)</option>
+                            <option value="km">Quilômetro (km)</option>
+                            <option value="in">Polegada (in)</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="conversor secundario">
+                <div class="unidade-medida">
+
+                    <div class="box-top">
+                        <input id="resultado" class="inputvalores"
+                            id="formGroupExampleInput" 
+                            type="text" 
+                            class="form-control" 
+                            value="{{ resultado|floatformat:-2 }}"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="box-bottom">
+                        <select id="unidade-destino" name="unidadedestino" class="form-select">
+                            <option value="">Selecione a Unidade de Medida</option>
+                            <option value="m">Metro (m)</option>
+                            <option value="cm">Centímetro (cm)</option>
+                            <option value="mm">Milímetro (mm)</option>
+                            <option value="km">Quilômetro (km)</option>
+                            <option value="in">Polegada (in)</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <p></p>
+
+            <div id="barra-formula">
+                <h1 id="formula">FÓRMULA:</h1>
+                <h2 id="formula-texto"></h2>
+            </div>
+
+        </div>
+    </form>
+
+</body>
+</html>
+
+ <script>
+    const valorInput = document.getElementById("valor-origem");
+    const origemSelect = document.getElementById("unidade-medida");
+    const destinoSelect = document.getElementById("unidade-destino");
+    const resultadoInput = document.getElementById("resultado");
+
+    const fatores = {
+        km: 1000,
+        m: 1,
+        cm: 0.01,
+        mm: 0.001,
+        in: 0.0254
+    };
+    
+
+    function converter() {
+    const valor = parseFloat(valorInput.value);
+    const origem = origemSelect.value;
+    const destino = destinoSelect.value;
+
+    if (
+        valorInput.value.trim() === "" ||
+        isNaN(valor) ||
+        !fatores[origem] ||
+        !fatores[destino]
+    ) {
+        resultadoInput.value = "";
+        formulaTexto.textContent = "";
+        return;
+    }
+
+    const resultado = (valor * fatores[origem]) / fatores[destino];
+    resultadoInput.value = Number(resultado.toFixed(4));
+
+    formulaTexto.textContent =
+        `${valor} ${origem} × ${fatores[origem]} ÷ ${fatores[destino]} = ${resultado} ${destino}`;
+    }   
+    const formulaTexto = document.getElementById("formula-texto");
+
+    valorInput.addEventListener("input", converter);
+    origemSelect.addEventListener("change", converter);
+    destinoSelect.addEventListener("change", converter);
+
+</script>

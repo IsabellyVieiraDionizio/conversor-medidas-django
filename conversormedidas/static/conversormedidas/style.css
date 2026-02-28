@@ -1,0 +1,100 @@
+body {
+    background-color: #111;
+    height: auto;
+    justify-content: center;
+}
+
+
+.container {
+    width: 700px;         
+    height: 400px;     /* altura */
+    padding: 20px;             /* espaço interno */
+    margin: 5% auto;        /* centraliza na tela */
+    background-color: #1e1e1e; /* cor de fundo */
+    border-radius: 5%;
+    box-shadow: 0 10px 30px rgb(0, 0, 0); /* sombra */
+    justify-content: center;
+}
+
+.titulo {
+    background-color: #1e1e1e;
+    width: 700px;
+    text-align: center;
+    margin-right: 10%;
+    color: aliceblue;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 21px;
+}
+
+.conversor{
+    background-color: aqua;
+    width: 550px;         
+    height: 100px;
+    margin: 15px auto; 
+}
+
+.secundario{
+    background-color: #111;
+    
+}
+
+.primario{
+    background-color: #111;
+}
+
+#formula{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 15px;
+    background-color: #f0c400;
+    width: 80px;
+    height: auto;
+    font-weight: 100;
+    margin: 5px;
+    border-radius: 10%;
+}
+
+.barra-formula{
+    background-color: rgb(124, 11, 11);
+    width: 600px;
+    height: 20x;
+}
+
+#formula-texto{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 15px;
+    color: aliceblue;
+    width: auto;
+    height: auto;
+    font-weight: 100;
+    margin: 5px;
+    border-radius: 10%;
+}
+
+.box-top{
+    height: 50px;
+    background-color: #1e1e1e;
+}
+
+
+.box-bottom{
+    height: 50px;
+    background-color: blue;
+}
+
+.form-select{
+    width: 550px;
+    height: 50px;
+    font-size: medium;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: #0c0c0c;
+    color: aliceblue;
+    text-align: center;
+}
+
+.inputvalores{
+    width: 540px;
+    height: 45px;
+    font-size: 35px;
+    text-align: center;
+    background-color: aliceblue;
+}
